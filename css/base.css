@@ -1,0 +1,46 @@
+/* ===== BASE: variabel, reset, tipografi, tombol =====
+   Ubah warna / font di sini, berlaku ke seluruh halaman. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --navy: #072a55;
+  --blue: #145f83;
+  --orange: #a6530b;
+  --cream: #fff6ee;
+  --white: #ffffff;
+  --ink: #1b2430;
+  --muted: #586575;
+  --line: #eadfd3;
+  --radius: 14px;
+  --font-head: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --container: 1120px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--ink); background: var(--white); line-height: 1.6; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; box-shadow: 0 0 0 4px var(--white); }
+.skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 100; padding: .65rem 1rem; transform: translateY(-160%);
+  background: var(--white); color: var(--navy); border: 2px solid var(--navy); border-radius: 6px; }
+.skip-link:focus { transform: translateY(0); }
+
+.container { width: min(var(--container), 100% - 2rem); margin-inline: auto; }
+.section { padding: 3rem 0; }
+.section--cream { background: var(--cream); }
+.section-title { font-size: 1.75rem; margin-bottom: .25rem; }
+.section-sub { color: var(--muted); font-size: .9rem; margin-bottom: 2rem; }
+
+/* Tombol */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .65rem 1.25rem; border-radius: 8px;
+  font: 600 .9rem var(--font-body); border: 0; cursor: pointer; transition: filter .15s; }
+.btn:hover { filter: brightness(.94); }
+.btn--blue { background: var(--blue); color: #fff; }
+.btn--white { background: #fff; color: var(--navy); }
+.btn--ghost { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+
+.photo { background: var(--img, #e9ddd0) center/cover no-repeat; border-radius: var(--radius); min-height: 220px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

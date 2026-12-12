@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hubungi Textile Care dan pesan layanan perawatan tekstil melalui satu halaman.">
+  <title>Kontak | Textile Care</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/kontak.css">
+  <link rel="stylesheet" href="css/pesan.css">
+</head>
+<body data-page="kontak">
+<a class="skip-link" href="#main-content">Lewati ke konten</a>
+<header id="navbar"></header>
+<main id="main-content">
+  <section class="section section--cream"><div class="container">
+    <div class="contact-layout">
+      <div class="contact-information">
+        <div class="contact-list">
+          <div class="card contact-item"><span class="icon" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></span><div><strong>WhatsApp</strong><span>082121065868</span></div></div>
+          <div class="card contact-item"><span class="icon" aria-hidden="true">☎</span><div><strong>Telepon</strong><span>082121065868</span></div></div>
+          <div class="card contact-item"><span class="icon" aria-hidden="true">✉</span><div><strong>Email</strong><span>halocaretextile@gmail.com</span></div></div>
+          <div class="card contact-item"><span class="icon" aria-hidden="true">◷</span><div><strong>Jadwal</strong><span>Senin sampai Sabtu, Pukul 08.00 - 17.00 WIB</span></div></div>
+          <div class="card contact-item contact-item--address"><span class="icon" aria-hidden="true"><svg><use href="#i-location"/></svg></span><div><strong>Alamat & Peta</strong><span>Jl. Margonda Raya No.100, Pondok Cina, Kecamatan Beji, Kota Depok, Jawa Barat 16424, Indonesia</span></div></div>
+        </div>
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3965.197197618477!2d106.833194!3d-6.368521000000001!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ed01b68548ad%3A0x89aea3afc2b2e77d!2sUniversitas%20Gunadarma%20Kampus%20D!5e0!3m2!1sid!2sus!4v1796123571400!5m2!1sid!2sus"
+            title="Peta Universitas Gunadarma Kampus D"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <form class="card form contact-form" id="order-form">
+        <h2>Formulir Pemesanan</h2>
+        <p class="form__hint form__config" id="whatsapp-config-notice" role="status" hidden></p>
+        <div class="form__row"><label for="name">Nama</label><input id="name" name="name" autocomplete="name" placeholder="Nama lengkap" required></div>
+        <div class="form__row"><label for="phone">Nomor WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+62" required></div>
+        <div class="form__row form__selected-packages" id="package-selector">
+          <fieldset class="form__package-picker">
+            <legend class="form__label">Pilih paket (bisa lebih dari satu)</legend>
+            <div class="form__package-options" id="package-options"></div>
+          </fieldset>
+          <div class="form__package-summary">
+            <span class="form__label" id="selected-packages-label">Paket pilihan</span>
+            <p class="form__package-empty" id="selected-packages-empty">Belum ada paket yang dipilih.</p>
+            <ul class="form__package-list" id="selected-packages-list" aria-labelledby="selected-packages-label"></ul>
+            <p class="form__package-total">Total harga mulai: <strong id="selected-packages-total">Rp0</strong></p>
+          </div>
+          <p class="form__hint">Estimasi berdasarkan per unit/m²/paket/item. Biaya akhir dikonfirmasi setelah pemeriksaan.</p>
+          <input type="hidden" name="selectedPackages" id="selected-packages-value">
+          <input type="hidden" name="estimatedTotal" id="estimated-total">
+        </div>
+        <div class="form__row"><label for="address">Alamat</label><input id="address" name="address" autocomplete="street-address" placeholder="Alamat layanan" required></div>
+        <div class="form__row"><span class="form__label" id="schedule-label">Tanggal dan Waktu</span><div id="calendar" role="group" aria-labelledby="schedule-label"><p class="cal__empty" role="status">Kalender sedang dimuat.</p></div><noscript><p class="form__hint">Aktifkan JavaScript untuk memilih jadwal.</p></noscript><input type="hidden" id="schedule" name="schedule"></div>
+        <div class="form__row"><label for="note">Kondisi Tekstil (Opsional)</label><textarea id="note" name="note" rows="3" placeholder="Ceritakan kondisi atau jenis kain"></textarea></div>
+        <button class="btn btn--blue" type="submit" disabled>Lanjutkan ke WhatsApp</button>
+        <p class="form__status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </div></section>
+</main>
+<footer id="footer"></footer>
+<script src="js/packages.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/form.js"></script>
+</body>
+</html>

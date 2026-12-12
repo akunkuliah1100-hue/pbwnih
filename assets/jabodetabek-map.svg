@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Area layanan Jabodetabek</title>
+  <desc id="map-desc">Ilustrasi peta dengan penanda Jakarta, Tangerang, Bekasi, Depok, dan Bogor.</desc>
+  <defs>
+    <pattern id="road-grid" width="94" height="76" patternUnits="userSpaceOnUse" patternTransform="skewX(-14)">
+      <path d="M0 0H94M0 38H94M0 76H94M0 0V76M47 0V76M94 0V76" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="1.5"/>
+    </pattern>
+    <filter id="pin-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#072a55" flood-opacity=".2"/>
+    </filter>
+    <style>
+      .pin-pulse { fill: #a6530b; opacity: .24; transform-box: fill-box; transform-origin: center; animation: map-pulse 2.8s ease-out infinite; }
+      .pin-body { fill: #072a55; stroke: #fff; stroke-width: 2.5; }
+      .pin-dot { fill: #f29a32; }
+      .city-label { fill: #072a55; font: 700 17px Inter, Arial, sans-serif; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; text-anchor: middle; }
+      .pin:nth-of-type(2) .pin-pulse { animation-delay: .35s; }
+      .pin:nth-of-type(3) .pin-pulse { animation-delay: .7s; }
+      .pin:nth-of-type(4) .pin-pulse { animation-delay: 1.05s; }
+      .pin:nth-of-type(5) .pin-pulse { animation-delay: 1.4s; }
+      @keyframes map-pulse { 0% { opacity: .3; transform: scale(.65); } 75%, 100% { opacity: 0; transform: scale(1.7); } }
+      @media (prefers-reduced-motion: reduce) { .pin-pulse { animation: none; opacity: .12; } }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="440" rx="22" fill="#e5efeb"/>
+  <rect x="24" y="24" width="592" height="392" rx="16" fill="url(#road-grid)"/>
+  <path d="m61 157 67-48 83-30 69 6 40 23 43 7 31-20 62-14 54 24 13 43-16 51-21 56-44 27-27 35-65 3-48 37-57 18-51-14-38-28-43-9-33-36-54-16-40-29-14-53Z"
+        fill="#91b5a7" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".95">
+    <path d="m153 112 22 33-14 45 34 31-18 40"/>
+    <path d="m275 85 17 42-11 47 28 35-15 41 22 35"/>
+    <path d="m385 95-18 41 15 38-25 43 19 36"/>
+    <path d="m496 100-23 45 18 42-20 51"/>
+    <path d="m87 208 67-18 41 31 48-10 42 21 51-14 46 20 57-18"/>
+    <path d="m176 145 50 11 39-29 46 11 36 31 35-14 62 25"/>
+    <path d="m198 261 48 4 35 33 49-18 50 14 46-21"/>
+  </g>
+  <g class="pin" transform="translate(176 139)" filter="url(#pin-shadow)">
+    <circle class="pin-pulse" cx="0" cy="-13" r="20"/>
+    <path class="pin-body" d="M0 7C-4 1-17-12-17-23a17 17 0 1 1 34 0C17-12 4 1 0 7Z"/>
+    <circle class="pin-dot" cx="0" cy="-23" r="6"/>
+  </g>
+  <g class="pin" transform="translate(337 141)" filter="url(#pin-shadow)">
+    <circle class="pin-pulse" cx="0" cy="-13" r="20"/>
+    <path class="pin-body" d="M0 7C-4 1-17-12-17-23a17 17 0 1 1 34 0C17-12 4 1 0 7Z"/>
+    <circle class="pin-dot" cx="0" cy="-23" r="6"/>
+  </g>
+  <g class="pin" transform="translate(505 158)" filter="url(#pin-shadow)">
+    <circle class="pin-pulse" cx="0" cy="-13" r="20"/>
+    <path class="pin-body" d="M0 7C-4 1-17-12-17-23a17 17 0 1 1 34 0C17-12 4 1 0 7Z"/>
+    <circle class="pin-dot" cx="0" cy="-23" r="6"/>
+  </g>
+  <g class="pin" transform="translate(376 236)" filter="url(#pin-shadow)">
+    <circle class="pin-pulse" cx="0" cy="-13" r="20"/>
+    <path class="pin-body" d="M0 7C-4 1-17-12-17-23a17 17 0 1 1 34 0C17-12 4 1 0 7Z"/>
+    <circle class="pin-dot" cx="0" cy="-23" r="6"/>
+  </g>
+  <g class="pin" transform="translate(325 324)" filter="url(#pin-shadow)">
+    <circle class="pin-pulse" cx="0" cy="-13" r="20"/>
+    <path class="pin-body" d="M0 7C-4 1-17-12-17-23a17 17 0 1 1 34 0C17-12 4 1 0 7Z"/>
+    <circle class="pin-dot" cx="0" cy="-23" r="6"/>
+  </g>
+  <text class="city-label" x="176" y="176">Tangerang</text>
+  <text class="city-label" x="337" y="178">Jakarta</text>
+  <text class="city-label" x="505" y="196">Bekasi</text>
+  <text class="city-label" x="376" y="273">Depok</text>
+  <text class="city-label" x="325" y="361">Bogor</text>
+</svg>
