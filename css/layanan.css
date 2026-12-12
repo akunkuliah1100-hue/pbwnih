@@ -1,14 +1,8 @@
 /* ===== HALAMAN LAYANAN ===== */
 .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
 .service-card { display: flex; flex-direction: column; padding: 0; }
-.service-card__photo { height: 180px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .65rem;
-  background: linear-gradient(135deg, #f3dfca, #e8c5a5); color: var(--muted); font-size: .75rem; border-radius: var(--radius) var(--radius) 0 0; }
-.service-card__photo .icon { width: 48px; height: 48px; border-radius: 14px; }
-.service-card__photo .icon svg { width: 25px; height: 25px; }
-.service-card__photo--carpet { background: linear-gradient(135deg, #e4d8c8, #c8b49d); }
-.service-card__photo--curtain { background: linear-gradient(135deg, #e9e2d8, #d6cbbd); }
-.service-card__photo--bed { background: linear-gradient(135deg, #dce5e7, #bdced1); }
-.service-card__photo--special { background: linear-gradient(135deg, #e7ddd6, #d2bcae); }
+.service-card__photo { height: 180px; flex: none; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; }
+.service-card__photo img { width: 100%; height: 100%; object-fit: cover; }
 .service-card__body { display: flex; flex-direction: column; padding: 1.25rem; }
 .service-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; min-height: 2.5rem; margin-bottom: .75rem; }
 .service-card__head h3 { font-size: 1.05rem; }

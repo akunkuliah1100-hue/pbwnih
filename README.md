@@ -11,7 +11,7 @@ Website statis dengan halaman beranda, layanan, tentang kami, serta kontak dan p
 ## Sebelum digunakan
 
 - Tinjau jam, hari libur, dan slot pada `CONFIG` di `js/calendar.js` agar sesuai dengan jadwal operasional.
-- Tambahkan foto layanan yang benar ke `assets/`, lalu ganti placeholder foto di halaman beranda dengan aset tersebut.
+- Foto beranda, paket layanan, dan cakupan Jabodetabek disimpan di `assets/` dan digunakan pada halaman terkait.
 
 Tema terang dan gelap dapat dipilih melalui menu navigasi. Preferensi disimpan di browser.
 

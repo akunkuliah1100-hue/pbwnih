@@ -6,7 +6,7 @@
 .about-hero__title span { color: var(--orange); }
 .about-map-card { min-width: 0; padding: 1rem; overflow: hidden; border: 1px solid rgba(7, 42, 85, .06); border-radius: 28px;
   background: #e5efeb; box-shadow: 0 18px 44px rgba(7, 42, 85, .1); }
-.about-map-card img { width: 100%; aspect-ratio: 640 / 440; object-fit: contain; }
+.about-map-card img { width: 100%; aspect-ratio: 1200 / 735; object-fit: contain; }
 .about-map-card figcaption { display: flex; align-items: center; gap: .5rem; padding: .35rem .35rem 0; color: var(--muted); font-size: .78rem; font-weight: 600; }
 .about-map-card figcaption span { width: .55rem; height: .55rem; flex: none; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(166, 83, 11, .12); }
 

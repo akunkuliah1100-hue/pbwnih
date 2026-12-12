@@ -5,8 +5,8 @@
 .hero p { color: var(--muted); max-width: 42ch; margin-bottom: 1.5rem; }
 .hero__subtitle { font-size: 1.05rem; line-height: 1.65; }
 .hero__actions { display: flex; gap: .75rem; margin-bottom: 1.25rem; }
-.hero__photo { display: grid; place-items: center; min-height: 340px; }
-.hero__photo-placeholder { max-width: 16rem; padding: 1rem; border: 1px solid var(--line); color: var(--ink); text-align: center; }
+.hero__photo { min-height: 340px; overflow: hidden; }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; }
 .home-cta { padding: 3rem 0; }
 @media (max-width: 760px) { .hero__inner { grid-template-columns: 1fr; } }
 
