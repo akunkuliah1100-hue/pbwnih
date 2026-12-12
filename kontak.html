@@ -6,7 +6,6 @@
   <meta name="description" content="Hubungi Textile Care dan pesan layanan perawatan tekstil melalui satu halaman.">
   <title>Kontak | Textile Care</title>
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/kontak.css">
   <link rel="stylesheet" href="css/pesan.css">
 </head>
@@ -19,9 +18,9 @@
       <div class="contact-information">
         <div class="contact-list">
           <div class="card contact-item"><span class="icon" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></span><div><strong>WhatsApp</strong><span>082121065868</span></div></div>
-          <div class="card contact-item"><span class="icon" aria-hidden="true">☎</span><div><strong>Telepon</strong><span>082121065868</span></div></div>
-          <div class="card contact-item"><span class="icon" aria-hidden="true">✉</span><div><strong>Email</strong><span>halocaretextile@gmail.com</span></div></div>
-          <div class="card contact-item"><span class="icon" aria-hidden="true">◷</span><div><strong>Jadwal</strong><span>Senin sampai Sabtu, Pukul 08.00 - 17.00 WIB</span></div></div>
+          <div class="card contact-item"><span class="icon" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><div><strong>Telepon</strong><span>082121065868</span></div></div>
+          <div class="card contact-item"><span class="icon" aria-hidden="true"><svg><use href="#i-mail"/></svg></span><div><strong>Email</strong><span>halocaretextile@gmail.com</span></div></div>
+          <div class="card contact-item"><span class="icon" aria-hidden="true"><svg><use href="#i-clock"/></svg></span><div><strong>Jadwal</strong><span>Senin sampai Sabtu, Pukul 08.00 - 17.00 WIB</span></div></div>
           <div class="card contact-item contact-item--address"><span class="icon" aria-hidden="true"><svg><use href="#i-location"/></svg></span><div><strong>Alamat & Peta</strong><span>Jl. Margonda Raya No.100, Pondok Cina, Kecamatan Beji, Kota Depok, Jawa Barat 16424, Indonesia</span></div></div>
         </div>
         <div class="map-embed">
@@ -39,6 +38,7 @@
         <p class="form__hint form__config" id="whatsapp-config-notice" role="status" hidden></p>
         <div class="form__row"><label for="name">Nama</label><input id="name" name="name" autocomplete="name" placeholder="Nama lengkap" required></div>
         <div class="form__row"><label for="phone">Nomor WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+62" required></div>
+                <div class="form__row"><label for="address">Alamat</label><input id="address" name="address" autocomplete="street-address" placeholder="Alamat layanan" required></div>
         <div class="form__row form__selected-packages" id="package-selector">
           <fieldset class="form__package-picker">
             <legend class="form__label">Pilih paket (bisa lebih dari satu)</legend>
@@ -54,11 +54,28 @@
           <input type="hidden" name="selectedPackages" id="selected-packages-value">
           <input type="hidden" name="estimatedTotal" id="estimated-total">
         </div>
-        <div class="form__row"><label for="address">Alamat</label><input id="address" name="address" autocomplete="street-address" placeholder="Alamat layanan" required></div>
-        <div class="form__row"><span class="form__label" id="schedule-label">Tanggal dan Waktu</span><div id="calendar" role="group" aria-labelledby="schedule-label"><p class="cal__empty" role="status">Kalender sedang dimuat.</p></div><noscript><p class="form__hint">Aktifkan JavaScript untuk memilih jadwal.</p></noscript><input type="hidden" id="schedule" name="schedule"></div>
+        <div class="form__row schedule-row">
+          <span class="form__label" id="schedule-label">Tanggal dan Waktu</span>
+          <p class="form__hint" id="schedule-hours">Jam operasional Senin-Sabtu, 08.00-17.00 WIB. Pemesanan ditutup tiap pukul 15.30 WIB.</p>
+          <div class="schedule-calendar" id="calendar" role="group" aria-labelledby="schedule-label" aria-describedby="schedule-hours schedule-error">
+            <div class="calendar__toolbar">
+              <button class="calendar__month-nav" id="calendar-prev" type="button" aria-label="Bulan sebelumnya">‹</button>
+              <h3 class="calendar__month" id="calendar-month" aria-live="polite"></h3>
+              <button class="calendar__month-nav" id="calendar-next" type="button" aria-label="Bulan berikutnya">›</button>
+            </div>
+            <div class="calendar__grid" id="calendar-days" role="group" aria-label="Pilih tanggal"></div>
+            <div class="calendar__selection">
+              <p class="calendar__selection-label" id="calendar-selection-label">Pilih tanggal yang tersedia</p>
+              <div class="calendar__slots" id="calendar-slots" role="group" aria-label="Pilih slot waktu"></div>
+            </div>
+          </div>
+          <p class="schedule-error" id="schedule-error" role="status" aria-live="polite"></p>
+          <noscript><p class="form__hint">Aktifkan JavaScript untuk memilih jadwal.</p></noscript>
+          <input type="hidden" id="schedule" name="schedule">
+        </div>
         <div class="form__row"><label for="note">Kondisi Tekstil (Opsional)</label><textarea id="note" name="note" rows="3" placeholder="Ceritakan kondisi atau jenis kain"></textarea></div>
         <button class="btn btn--blue" type="submit" disabled>Lanjutkan ke WhatsApp</button>
-        <p class="form__status" id="form-status" role="status"></p>
+        <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div></section>

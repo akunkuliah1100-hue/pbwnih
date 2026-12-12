@@ -91,6 +91,11 @@ form.addEventListener('submit', e => {
     return;
   }
 
+  if (!window.validateBookingSchedule()) {
+    status.textContent = 'Tanggal atau jam tidak valid. Periksa kembali jadwal pemesanan.';
+    return;
+  }
+
   const f = Object.fromEntries(new FormData(form));
   if (!f.schedule) {
     status.textContent = 'Pilih tanggal dan waktu terlebih dahulu.';
