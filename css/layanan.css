@@ -22,7 +22,7 @@
 .service-card__book:hover { text-decoration: underline; }
 .service-card__book[aria-pressed="true"] { color: var(--orange); }
 .service-note { margin-top: 1rem; color: var(--muted); font-size: .76rem; }
-
+.service-packages > .container > .section-sub { white-space: normal; }
 .selection-bar-placeholder { display: flow-root; }
 .selection-bar[hidden] { display: none; }
 .selection-bar { --selection-bar-offset: 16px; --selection-bar-flow-gap: 28px; position: fixed; left: 50%; bottom: var(--selection-bar-offset); z-index: 45; width: min(var(--container), calc(100% - 2rem));
@@ -77,6 +77,9 @@
 
 @media (min-width: 620px) { .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1020px) { .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .service-packages > .container > .section-sub { max-width: none; white-space: nowrap; }
+}
 @media (max-width: 760px) {
   .selection-bar { --selection-bar-offset: 12px; width: calc(100% - 24px); padding: .75rem; }
   .selection-bar__inner { grid-template-columns: minmax(0, 1fr);

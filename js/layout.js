@@ -26,7 +26,7 @@ document.getElementById('footer').innerHTML = `
     <div class="container footer__inner">
       <div><div class="footer__brand">Textile Care</div>Perawatan khusus tekstil interior</div>
       <address class="footer__contact">
-        <div><strong>Telepon</strong><span>082121065868</span></div>
+        <div><strong>Telepon</strong><span>+62 821-2106-5868</span></div>
         <div><strong>Email</strong><span>halocaretextile@gmail.com</span></div>
         <div><strong>Alamat</strong><span>Jl. Margonda Raya No.100, Pondok Cina, Kecamatan Beji, Kota Depok, Jawa Barat 16424, Indonesia</span></div>
       </address>

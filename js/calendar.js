@@ -355,6 +355,31 @@ const CONFIG = Object.freeze({
     return true;
   }
 
+  function restoreSchedule(value) {
+    const match = /^(\d{4}-\d{2}-\d{2}) (.+)$/.exec(value || '');
+    const slot = match && CONFIG.slots.find(item => item.label === match[2]);
+    const availability = match && getDateAvailability(match[1]);
+    if (!match || !slot || !availability || !availability.available
+      || !availability.slots.some(item => item.id === slot.id && item.available)) {
+      refreshCalendar();
+      return false;
+    }
+
+    state.selectedDate = match[1];
+    state.selectedSlot = slot.id;
+    setViewToDate(match[1]);
+    setScheduleError('');
+    render(getWibNow());
+    return true;
+  }
+
+  function clearSelection() {
+    state.selectedSlot = null;
+    state.selectedDate = getNextAvailableDate();
+    if (state.selectedDate) setViewToDate(state.selectedDate);
+    render();
+  }
+
   calendarDays.addEventListener('click', event => {
     const button = event.target.closest('button[data-date]');
     if (button && !button.disabled) selectDate(button.dataset.date);
@@ -377,7 +402,7 @@ const CONFIG = Object.freeze({
 
   const initialNow = getWibNow();
   scheduleHours.textContent = `Jam operasional Senin-Sabtu, ${formatTime(CONFIG.openingMinutes)}-${formatTime(CONFIG.closingMinutes)} WIB. `
-    + `Pemesanan hari ini ditutup pukul ${formatTime(CONFIG.bookingCutoffMinutes)} WIB.`;
+    + `Pemesanan ditutup tiap pukul ${formatTime(CONFIG.bookingCutoffMinutes)} WIB.`;
   const initialDate = getNextAvailableDate(initialNow);
   if (initialDate) {
     state.selectedDate = initialDate;
@@ -392,6 +417,8 @@ const CONFIG = Object.freeze({
     getWibNow,
     getDateAvailability,
     getNextAvailableDate,
+    restoreSchedule,
+    clearSelection,
   });
 
   render(initialNow);

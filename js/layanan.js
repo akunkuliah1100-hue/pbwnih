@@ -1,7 +1,8 @@
 const packageCatalog = window.TEXTILE_CARE_PACKAGES;
 const packagesById = new Map(packageCatalog.map(service => [service.id, service]));
 const formatPrice = amount => `Rp${new Intl.NumberFormat('id-ID').format(amount)}`;
-const selectedPackages = new Set();
+const packageStorage = window.textileCarePackageStorage;
+const selectedPackages = new Set(packageStorage.get().filter(id => packagesById.has(id)));
 const cards = [...document.querySelectorAll('.service-card[data-package-id]')];
 const selectionBar = document.getElementById('selection-bar');
 const selectionCount = document.getElementById('selection-count');
@@ -120,6 +121,7 @@ function renderSelection(addedPackageId) {
     remove.setAttribute('aria-label', `Hapus ${service.name} dari pilihan`);
     remove.addEventListener('click', () => {
       selectedPackages.delete(service.id);
+      packageStorage.remove(service.id);
       renderSelection();
     });
     item.append(check, info, remove);
@@ -144,9 +146,12 @@ cards.forEach(card => {
 
   card.querySelector('[data-package-toggle]').addEventListener('click', () => {
     let addedPackageId;
-    if (selectedPackages.has(serviceId)) selectedPackages.delete(serviceId);
-    else {
+    if (selectedPackages.has(serviceId)) {
+      selectedPackages.delete(serviceId);
+      packageStorage.remove(serviceId);
+    } else {
       selectedPackages.add(serviceId);
+      packageStorage.add(serviceId);
       addedPackageId = serviceId;
     }
     renderSelection(addedPackageId);
@@ -166,6 +171,7 @@ document.querySelectorAll('.service-card__details').forEach(details => {
 
 continueButton.addEventListener('click', () => {
   if (selectedPackages.size === 0) return;
+  packageStorage.set([...selectedPackages]);
   const query = new URLSearchParams({ packages: [...selectedPackages].join(',') });
   window.location.href = `kontak.html?${query.toString()}`;
 });
