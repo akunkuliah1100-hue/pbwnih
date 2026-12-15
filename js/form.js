@@ -21,6 +21,45 @@ const searchParams = new URLSearchParams(window.location.search);
 const hasUrlPackageSelection = searchParams.has('paket') || searchParams.has('packages');
 let invalidPackageSelection = false;
 
+function formatWhatsAppNumber(value) {
+  if (!/^\+?\d+(?:[ -]+\d+)*$/.test(value)) return '';
+
+  const match = /^(?:0|\+?62)(8[1-9]\d{7,10})$/.exec(value.replace(/[ -]/g, ''));
+  return match ? `+62${match[1]}` : '';
+}
+
+const identityRules = {
+  name: {
+    isValid: value => /^\p{L}[\p{L}\p{M}]*(?: +\p{L}[\p{L}\p{M}]*)*$/u.test(value),
+    requiredMessage: 'Masukkan nama lengkap Anda.',
+    formatMessage: 'Nama hanya boleh berisi huruf dan spasi, tanpa angka atau tanda baca.',
+  },
+  phone: {
+    isValid: value => Boolean(formatWhatsAppNumber(value)),
+    requiredMessage: 'Masukkan nomor WhatsApp Anda.',
+    formatMessage: 'Masukkan nomor WhatsApp Indonesia yang diawali 08 atau +628. Contoh: 081234567890.',
+  },
+  address: {
+    isValid: value => /^[\p{L}\p{M}\p{N} .,'’\/()#&:–-]+$/u.test(value)
+      && /\p{L}/u.test(value)
+      && value.match(/[\p{L}\p{N}]+/gu).length >= 2,
+    requiredMessage: 'Masukkan alamat lengkap Anda.',
+    formatMessage: 'Isi alamat dengan keterangan seperti nama jalan dan nomor rumah atau nama wilayah.',
+  },
+};
+const identityFields = Object.keys(identityRules).map(name => form.elements.namedItem(name));
+
+function validateIdentityField(field) {
+  const rule = identityRules[field.name];
+  const value = field.value.trim();
+  const message = !value ? rule.requiredMessage : rule.isValid(value) ? '' : rule.formatMessage;
+
+  field.setCustomValidity(message);
+  field.setAttribute('aria-invalid', String(Boolean(message)));
+  document.getElementById(`${field.id}-error`).textContent = message;
+  return !message;
+}
+
 function loadFormState() {
   try {
     const storedValue = sessionStorage.getItem(storageKey);
@@ -186,6 +225,13 @@ if (hasUrlPackageSelection) {
 }
 
 setPackageSelection([...selectedPackageIds]);
+form.noValidate = true;
+identityFields.forEach(field => {
+  field.addEventListener('blur', () => validateIdentityField(field));
+  field.addEventListener('input', () => {
+    if (field.getAttribute('aria-invalid') === 'true') validateIdentityField(field);
+  });
+});
 form.addEventListener('input', saveFormState);
 form.addEventListener('change', saveFormState);
 document.getElementById('calendar').addEventListener('click', saveFormState);
@@ -197,6 +243,12 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   if (!hasDestination) {
     status.textContent = 'Nomor WhatsApp tujuan belum tersedia.';
+    return;
+  }
+
+  const [firstInvalidField] = identityFields.filter(field => !validateIdentityField(field));
+  if (firstInvalidField) {
+    firstInvalidField.focus();
     return;
   }
 
@@ -217,14 +269,14 @@ form.addEventListener('submit', e => {
   }
 
   const text = encodeURIComponent(`Halo Textile Care, saya ingin pesan perawatan.
-Nama: ${f.name}
-Nomor WhatsApp: ${f.phone}
+Nama: ${f.name.trim()}
+Nomor WhatsApp: ${formatWhatsAppNumber(f.phone.trim())}
 Paket yang dipilih:
 ${f.selectedPackages}
 Total harga mulai: ${f.estimatedTotal}
-Alamat: ${f.address}
+Alamat: ${f.address.trim()}
 Jadwal: ${f.schedule}
-Kondisi: ${f.note || '-'}`);
+Kondisi: ${f.note.trim() || '-'}`);
   const whatsappWindow = window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, '_blank');
   if (whatsappWindow) {
     clearFormState();

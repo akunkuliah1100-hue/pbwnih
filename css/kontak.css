@@ -6,7 +6,7 @@
 .contact-form { grid-area: order; max-width: none; }
 .contact-item { display: flex; gap: .65rem; align-items: center; min-width: 0; }
 .contact-item strong { display: block; font-size: .84rem; }
-.contact-item span:not(.icon) { color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
+.contact-item span:not(.icon) { color: var(--navy); font: 500 var(--font-size-note)/1.4 var(--font-note); overflow-wrap: anywhere; }
 .contact-item--address { grid-column: 1 / -1; }
 .contact-list .card { display: flex; min-height: 76px; align-items: center; }
 .map-embed { overflow: hidden; min-height: 260px; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }

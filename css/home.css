@@ -39,16 +39,26 @@ body[data-page="home"] main {
 }
 
 .hero h1 { margin-bottom: .6rem; }
-.hero__subtitle { max-width: 48ch; margin-bottom: 1rem; color: var(--muted); font-size: .9rem; }
+.hero__subtitle { max-width: 48ch; margin-bottom: 1rem; color: var(--navy); font: 500 1.125rem/var(--line-height-note) var(--font-note); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .55rem; }
 .hero__photo { min-height: 0; height: clamp(170px, 32dvh, 320px); }
 .home-cta { flex: none; }
 
 @media (max-width: 760px) {
+  html:has(body[data-page="home"]) {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+  body[data-page="home"] {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
   .hero { padding-block: clamp(.25rem, 1dvh, .6rem); }
   .hero__inner { grid-template-columns: 1fr; gap: clamp(.25rem, .8dvh, .5rem); }
   .hero h1 { margin-bottom: .25rem; font-size: clamp(1.25rem, 3.2dvh, 1.65rem); }
-  .hero__subtitle { margin-bottom: .4rem; font-size: .78rem; line-height: 1.35; }
+  .hero__subtitle { margin-bottom: .4rem; font-size: var(--font-size-note); }
   .hero__actions { gap: .4rem; }
   .hero__photo { height: clamp(80px, 13dvh, 120px); }
   body[data-page="home"] .navbar__menu {
@@ -60,27 +70,17 @@ body[data-page="home"] main {
 @media (max-height: 680px) {
   .hero { padding-block: .2rem; }
   .hero h1 { margin-bottom: .3rem; font-size: clamp(1.3rem, 3.5dvh, 1.8rem); }
-  .hero__subtitle { margin-bottom: .45rem; font-size: .78rem; line-height: 1.35; }
+  .hero__subtitle { margin-bottom: .45rem; font-size: var(--font-size-note); }
   .hero__photo { height: clamp(110px, 24dvh, 190px); }
 }
 
 @media (max-width: 760px) and (max-height: 680px) {
   .hero__inner { gap: .2rem; }
   .hero h1 { font-size: clamp(1rem, 2.7dvh, 1.3rem); }
-  .hero__subtitle { margin-bottom: .25rem; font-size: .7rem; line-height: 1.25; }
+  .hero__subtitle { margin-bottom: .25rem; font-size: .9375rem; line-height: 1.4; }
   .hero__photo { height: clamp(52px, 10dvh, 72px); }
 }
 
 @media (max-width: 760px) and (max-height: 520px) {
-  html:has(body[data-page="home"]) {
-    height: auto;
-    min-height: 100dvh;
-    overflow-y: auto;
-  }
-  body[data-page="home"] {
-    height: auto;
-    min-height: 100dvh;
-    overflow-y: auto;
-  }
   .hero__photo { height: clamp(44px, 9dvh, 58px); }
 }

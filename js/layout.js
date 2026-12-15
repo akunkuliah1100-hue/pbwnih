@@ -1,7 +1,7 @@
 /* ===== NAVBAR & FOOTER (satu sumber untuk semua halaman) =====
    Edit menu / alamat / kontak di sini saja. */
 const NAV = [
-  { href: 'index.html', label: 'Home', id: 'home' },
+  { href: 'index.html', label: 'Beranda', id: 'home' },
   { href: 'layanan.html', label: 'Layanan', id: 'layanan' },
   { href: 'tentang-kami.html', label: 'Tentang Kami', id: 'tentang' },
   { href: 'kontak.html', label: 'Kontak', id: 'kontak' },

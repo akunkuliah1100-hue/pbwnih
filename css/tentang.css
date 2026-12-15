@@ -6,17 +6,18 @@
 .about-hero__title span { color: var(--orange); }
 .about-map-card { min-width: 0; overflow: hidden; border-radius: var(--radius); background: #e5efeb; box-shadow: var(--shadow); }
 .about-map-card img { width: 100%; height: auto; }
-.about-map-card figcaption { display: flex; align-items: center; gap: .5rem; padding: .65rem .75rem; color: var(--muted); font-size: .78rem; font-weight: 600; }
+.about-map-card figcaption { display: flex; align-items: center; gap: .5rem; padding: .65rem .75rem; color: var(--navy);
+  font: 600 var(--font-size-note)/var(--line-height-note) var(--font-note); }
 .about-map-card figcaption span { width: .55rem; height: .55rem; flex: none; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(166, 83, 11, .12); }
 
-.about-story__copy { margin-top: var(--space-3); }
-.about-story p { color: var(--muted); line-height: 1.65; }
+.about-story__copy { max-width: 76ch; margin-top: var(--space-3); font: 400 1.0625rem/1.7 var(--font-note); }
+.about-story p { color: var(--ink); }
 .about-story p + p { margin-top: var(--space-3); }
 .vision__statement { max-width: 760px; margin-top: .75rem; padding-left: 1rem; border-left: 4px solid var(--orange); color: var(--navy); font: 600 clamp(1.2rem, 2.5vw, 1.7rem)/1.4 var(--font-heading); }
 .missions { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
 .mission { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: .4rem .65rem; }
 .mission h3 { align-self: center; font-size: .95rem; }
-.mission p { grid-column: 2; color: var(--muted); font-size: .82rem; }
+.mission p { grid-column: 2; color: var(--muted); font: 400 var(--font-size-note)/var(--line-height-note) var(--font-note); }
 .step__no { display: inline-block; padding: .2rem .45rem; border-radius: 4px; background: var(--cream); color: var(--navy); font: 600 .85rem var(--font-heading); }
 @media (min-width: 620px) { .missions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) {

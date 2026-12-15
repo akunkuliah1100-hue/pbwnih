@@ -40,9 +40,21 @@
       <form class="card form contact-form" id="order-form">
         <h2>Formulir Pemesanan</h2>
         <p class="form__hint form__config" id="whatsapp-config-notice" role="status" hidden></p>
-        <div class="form__row"><label for="name">Nama</label><input id="name" name="name" autocomplete="name" placeholder="Nama lengkap" required></div>
-        <div class="form__row"><label for="phone">Nomor WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Contoh: 081234567890" required></div>
-                <div class="form__row"><label for="address">Alamat Lengkap</label><input id="address" name="address" autocomplete="street-address" placeholder="Contoh: Jl. Pondok Duta Raya Blok A1 No. 1, Kel. Tugu, Kec. Cimanggis, Kota Depok" required></div>
+        <div class="form__row">
+          <label for="name">Nama</label>
+          <input id="name" name="name" autocomplete="name" placeholder="Nama lengkap" aria-describedby="name-error" required>
+          <p class="form__field-error" id="name-error" aria-live="polite"></p>
+        </div>
+        <div class="form__row">
+          <label for="phone">Nomor WhatsApp</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Contoh: 081234567890" aria-describedby="phone-error" required>
+          <p class="form__field-error" id="phone-error" aria-live="polite"></p>
+        </div>
+        <div class="form__row">
+          <label for="address">Alamat Lengkap</label>
+          <input id="address" name="address" autocomplete="street-address" placeholder="Contoh: Jl. Pondok Duta Raya Blok A1 No. 1, Kec. Cimanggis, Kota Depok" aria-describedby="address-error" required>
+          <p class="form__field-error" id="address-error" aria-live="polite"></p>
+        </div>
         <div class="form__row form__selected-packages" id="package-selector">
           <fieldset class="form__package-picker">
             <legend class="form__label">Pilih paket (bisa lebih dari satu)</legend>
@@ -77,7 +89,11 @@
           <noscript><p class="form__hint">Aktifkan JavaScript untuk memilih jadwal.</p></noscript>
           <input type="hidden" id="schedule" name="schedule">
         </div>
-        <div class="form__row"><label for="note">Kondisi Tekstil (Opsional)</label><textarea id="note" name="note" rows="3" placeholder="Ceritakan kondisi atau jenis kain"></textarea></div>
+        <div class="form__row">
+          <label for="note">Kondisi Tekstil (Opsional)</label>
+          <p class="form__hint" id="note-hint">Ceritakan kondisi atau jenis kain, termasuk noda atau kerusakan yang perlu kami ketahui.</p>
+          <textarea id="note" name="note" rows="3" placeholder="Contoh: Sofa beludru dengan noda kopi di dudukan." aria-describedby="note-hint"></textarea>
+        </div>
         <button class="btn btn--blue" type="submit" disabled>Lanjutkan ke WhatsApp</button>
         <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
       </form>
