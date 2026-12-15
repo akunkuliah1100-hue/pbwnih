@@ -24,7 +24,6 @@ const CONFIG = Object.freeze({
   const previousMonthButton = document.getElementById('calendar-prev');
   const nextMonthButton = document.getElementById('calendar-next');
   const scheduleHours = document.getElementById('schedule-hours');
-  const scheduleHoursLabel = scheduleHours.querySelector('.form__hint-label');
   const scheduleInput = document.getElementById('schedule');
   const scheduleError = document.getElementById('schedule-error');
   const bookingForm = document.getElementById('order-form');
@@ -402,11 +401,8 @@ const CONFIG = Object.freeze({
   window.setInterval(() => refreshCalendar({ announce: true }), CONFIG.refreshIntervalMs);
 
   const initialNow = getWibNow();
-  scheduleHours.replaceChildren(
-    scheduleHoursLabel,
-    document.createTextNode(`Jam operasional Senin-Sabtu, ${formatTime(CONFIG.openingMinutes)}-${formatTime(CONFIG.closingMinutes)} WIB. `
-      + `Pemesanan ditutup tiap pukul ${formatTime(CONFIG.bookingCutoffMinutes)} WIB.`),
-  );
+  scheduleHours.textContent = `Jam operasional Senin-Sabtu, ${formatTime(CONFIG.openingMinutes)}-${formatTime(CONFIG.closingMinutes)} WIB. `
+    + `Pemesanan ditutup tiap pukul ${formatTime(CONFIG.bookingCutoffMinutes)} WIB.`;
   const initialDate = getNextAvailableDate(initialNow);
   if (initialDate) {
     state.selectedDate = initialDate;
