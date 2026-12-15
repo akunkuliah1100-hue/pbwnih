@@ -1,4 +1,5 @@
 /* ===== HALAMAN LAYANAN ===== */
+.service-packages > .container > .section-sub { max-width: none; }
 .service-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
 .service-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; transition: box-shadow .2s ease; }
 .service-card:hover { box-shadow: var(--shadow-hover); }
@@ -24,7 +25,7 @@
 .service-card__details p { margin: 0 0 .4rem; color: var(--ink); }
 .service-card__details ul { grid-template-columns: 1fr; padding-top: .5rem; color: var(--muted); }
 .service-card__book { display: inline-flex; align-items: center; min-height: 40px; padding: 0; border: 0; background: none;
-  color: var(--blue); font: 600 .8rem var(--font-body); cursor: pointer; }
+  color: var(--blue); font: 600 var(--font-size-note) var(--font-body); cursor: pointer; }
 .service-card__book:hover { text-decoration: underline; }
 .service-card__book[aria-pressed="true"] { color: var(--orange); }
 .service-note { margin-top: 1rem; color: var(--muted); font: 400 var(--font-size-note)/var(--line-height-note) var(--font-note); }

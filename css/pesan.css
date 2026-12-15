@@ -16,8 +16,7 @@
 .form__package-list { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
 .form__package-empty { color: var(--muted); font: 400 var(--font-size-note)/var(--line-height-note) var(--font-note); }
 .form__package-total { font-variant-numeric: tabular-nums; }
-.form__selected-packages > .form__hint, #schedule-hours { color: var(--navy); font-weight: 600; }
-#schedule-hours { font-variant-numeric: tabular-nums; }
+.form__selected-packages > .form__hint { color: var(--navy); font-weight: 600; }
 
 .schedule-row { padding-top: .1rem; }
 .schedule-calendar { width: min(100%, 430px); margin-inline: auto; padding: .5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }

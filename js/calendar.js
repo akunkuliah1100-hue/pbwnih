@@ -5,7 +5,7 @@ const CONFIG = Object.freeze({
   fullDates: [],
   openingMinutes: 8 * 60,
   closingMinutes: 17 * 60,
-  bookingCutoffMinutes: 15 * 60 + 30,
+  bookingCutoffMinutes: 45,
   refreshIntervalMs: 30 * 1000,
   slots: Object.freeze([
     Object.freeze({ id: '08:00', startMinutes: 8 * 60, endMinutes: 9 * 60 + 30, label: '08.00 - 09.30' }),
@@ -64,6 +64,15 @@ const CONFIG = Object.freeze({
     return `${hours}.${remainder}`;
   }
 
+  function getTodayCutoffMinutes() {
+    const lastSlotStart = Math.max(...CONFIG.slots.map(slot => slot.startMinutes));
+    return lastSlotStart - CONFIG.bookingCutoffMinutes;
+  }
+
+  function getClosedSlotMessage() {
+    return `Slot ini sudah ditutup. Pemesanan ditutup ${CONFIG.bookingCutoffMinutes} menit sebelum jam mulai.`;
+  }
+
   function getWibNow(date = new Date()) {
     const parts = Object.fromEntries(wibFormatter.formatToParts(date).map(part => [part.type, part.value]));
     const minutes = Number(parts.hour) * 60 + Number(parts.minute);
@@ -118,19 +127,17 @@ const CONFIG = Object.freeze({
     const isOperating = Boolean(parsed)
       && dateValue >= now.date
       && isOperatingDate(dateValue);
-    const afterTodayCutoff = isToday
-      && now.secondsSinceMidnight > CONFIG.bookingCutoffMinutes * 60;
     const slots = CONFIG.slots.map(slot => ({
       ...slot,
       available: isOperating
         && slot.startMinutes >= CONFIG.openingMinutes
         && slot.endMinutes <= CONFIG.closingMinutes
-        && !afterTodayCutoff
-        && (!isToday || slot.startMinutes * 60 >= now.secondsSinceMidnight),
+        && (!isToday
+          || slot.startMinutes * 60 - now.secondsSinceMidnight > CONFIG.bookingCutoffMinutes * 60),
     }));
 
     return {
-      available: isOperating && !afterTodayCutoff && slots.some(slot => slot.available),
+      available: isOperating && slots.some(slot => slot.available),
       isToday,
       slots,
     };
@@ -270,17 +277,14 @@ const CONFIG = Object.freeze({
         if (state.selectedDate) setViewToDate(state.selectedDate);
         if (announce) {
           message = previousDate === now.date
-            ? `Pemesanan hari ini telah ditutup. Tanggal dipindahkan ke ${formatIndonesianDate(state.selectedDate)}.`
+            ? `Pemesanan hari ini telah ditutup pukul ${formatTime(getTodayCutoffMinutes())} WIB. Tanggal dipindahkan ke ${formatIndonesianDate(state.selectedDate)}.`
             : `Tanggal yang dipilih sudah tidak tersedia. Tanggal dipindahkan ke ${formatIndonesianDate(state.selectedDate)}.`;
         }
       } else if (state.selectedSlot) {
         const slot = availability.slots.find(item => item.id === state.selectedSlot);
         if (!slot || !slot.available) {
-          const label = slot ? slot.label : '';
           state.selectedSlot = null;
-          if (announce) message = label
-            ? `Slot ${label} sudah lewat. Pilih slot lain yang tersedia.`
-            : 'Slot pilihan sudah tidak tersedia. Pilih slot lain.';
+          if (announce) message = getClosedSlotMessage();
         }
       }
     }
@@ -315,7 +319,7 @@ const CONFIG = Object.freeze({
     if (!slot || !slot.available) {
       refreshCalendar({ announce: true });
       setScheduleError(slot
-        ? `Slot ${slot.label} sudah tidak tersedia. Pilih slot lain.`
+        ? getClosedSlotMessage()
         : 'Slot pilihan sudah tidak tersedia. Pilih slot lain.');
       return;
     }
@@ -342,10 +346,18 @@ const CONFIG = Object.freeze({
     }
 
     const slot = availability.slots.find(item => item.id === state.selectedSlot);
-    if (!slot || !slot.available) {
+    if (!slot) {
       state.selectedSlot = null;
       render(now);
-      setScheduleError('Pilih salah satu slot waktu yang masih tersedia.');
+      setScheduleError('Pilih salah satu slot waktu yang tersedia.');
+      focusAvailableSlot();
+      return false;
+    }
+
+    if (!slot.available) {
+      state.selectedSlot = null;
+      render(now);
+      setScheduleError(getClosedSlotMessage());
       focusAvailableSlot();
       return false;
     }
@@ -401,8 +413,7 @@ const CONFIG = Object.freeze({
   window.setInterval(() => refreshCalendar({ announce: true }), CONFIG.refreshIntervalMs);
 
   const initialNow = getWibNow();
-  scheduleHours.textContent = `Jam operasional Senin-Sabtu, ${formatTime(CONFIG.openingMinutes)}-${formatTime(CONFIG.closingMinutes)} WIB. `
-    + `Pemesanan ditutup tiap pukul ${formatTime(CONFIG.bookingCutoffMinutes)} WIB.`;
+  scheduleHours.textContent = `Jam operasional Senin-Sabtu, ${formatTime(CONFIG.openingMinutes)}-${formatTime(CONFIG.closingMinutes)} WIB. Pemesanan ditutup ${CONFIG.bookingCutoffMinutes} menit sebelum jam mulai slot.`;
   const initialDate = getNextAvailableDate(initialNow);
   if (initialDate) {
     state.selectedDate = initialDate;

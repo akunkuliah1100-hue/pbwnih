@@ -115,12 +115,12 @@ function renderPackageSelection() {
   selectedPackages.forEach(service => {
     total += service.price;
     const item = document.createElement('li');
-    item.textContent = `${service.name} — ${formatPrice(service.price)}/${service.unit}`;
+    item.textContent = `${service.name}   ${formatPrice(service.price)}/${service.unit}`;
     selectedPackagesList.append(item);
   });
 
   const packageSummary = selectedPackages
-    .map(service => `${service.name} — ${formatPrice(service.price)}/${service.unit}`)
+    .map(service => `${service.name}   ${formatPrice(service.price)}/${service.unit}`)
     .join('\n');
   selectedPackagesEmpty.hidden = selectedPackages.length > 0;
   document.getElementById('selected-packages-total').textContent = formatPrice(total);

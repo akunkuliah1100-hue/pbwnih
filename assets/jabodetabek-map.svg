@@ -12,7 +12,7 @@
       .pin-pulse { fill: #a6530b; opacity: .24; transform-box: fill-box; transform-origin: center; animation: map-pulse 2.8s ease-out infinite; }
       .pin-body { fill: #072a55; stroke: #fff; stroke-width: 2.5; }
       .pin-dot { fill: #f29a32; }
-      .city-label { fill: #072a55; font: 700 17px Inter, Arial, sans-serif; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; text-anchor: middle; }
+      .city-label { fill: #072a55; font: 700 17px "DM Sans", system-ui, sans-serif; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; text-anchor: middle; }
       .pin:nth-of-type(2) .pin-pulse { animation-delay: .35s; }
       .pin:nth-of-type(3) .pin-pulse { animation-delay: .7s; }
       .pin:nth-of-type(4) .pin-pulse { animation-delay: 1.05s; }
