@@ -23,7 +23,6 @@ const CONFIG = Object.freeze({
   const selectionLabel = document.getElementById('calendar-selection-label');
   const previousMonthButton = document.getElementById('calendar-prev');
   const nextMonthButton = document.getElementById('calendar-next');
-  const scheduleHours = document.getElementById('schedule-hours');
   const scheduleInput = document.getElementById('schedule');
   const scheduleError = document.getElementById('schedule-error');
   const bookingForm = document.getElementById('order-form');
@@ -413,7 +412,6 @@ const CONFIG = Object.freeze({
   window.setInterval(() => refreshCalendar({ announce: true }), CONFIG.refreshIntervalMs);
 
   const initialNow = getWibNow();
-  scheduleHours.textContent = `Jam operasional Senin-Sabtu, ${formatTime(CONFIG.openingMinutes)}-${formatTime(CONFIG.closingMinutes)} WIB. Pemesanan ditutup ${CONFIG.bookingCutoffMinutes} menit sebelum jam mulai slot.`;
   const initialDate = getNextAvailableDate(initialNow);
   if (initialDate) {
     state.selectedDate = initialDate;
